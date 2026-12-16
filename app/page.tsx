@@ -26,7 +26,7 @@ export default function RouterPortalPage() {
   const [error, setError] = useState('');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
+  const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [formData, setFormData] = useState({
     sid: '',
     customer_name: '',
@@ -49,11 +49,11 @@ export default function RouterPortalPage() {
         ? `${API_BASE}/api/customers?sid=${encodeURIComponent(sidQuery.trim())}`
         : `${API_BASE}/api/customers`;
       const res = await fetch(url);
-      if (!res.ok) throw new Error('ডাটা লোড করতে সমস্যা হয়েছে');
+      if (!res.ok) throw new Error('Failed to load data');
       const data = await res.json();
       setCustomers(data);
     } catch (err: any) {
-      setError(err?.message || 'ডাটা লোড করতে সমস্যা হয়েছে');
+      setError(err?.message || 'Failed to load data');
     } finally {
       setLoading(false);
     }
@@ -81,7 +81,7 @@ export default function RouterPortalPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (!res.ok) throw new Error('ডাটা সেভ করতে সমস্যা হয়েছে');
+      if (!res.ok) throw new Error('Failed to save data');
       setIsModalOpen(false);
       setEditingCustomer(null);
       setFormData({
@@ -99,7 +99,7 @@ export default function RouterPortalPage() {
       });
       fetchCustomers();
     } catch (err: any) {
-      setError(err?.message || 'ডাটা সেভ করতে সমস্যা হয়েছে');
+      setError(err?.message || 'Failed to save data');
     }
   };
 
